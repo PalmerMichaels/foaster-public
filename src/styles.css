@@ -1,0 +1,475 @@
+:root {
+  color: #10201d;
+  background: #e8efe5;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(244, 187, 92, 0.36), transparent 30rem),
+    linear-gradient(135deg, #e8efe5 0%, #f7f4eb 52%, #dfeeea 100%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.workspace-shell {
+  display: grid;
+  grid-template-columns: 22rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100vh;
+  padding: 2rem;
+  color: #eef8ed;
+  background: #10201d;
+  overflow-y: auto;
+}
+
+.sidebar h1,
+.hero-card h2,
+.section-block h3,
+.insight-card h3 {
+  margin: 0;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.sidebar h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+}
+
+.sidebar p,
+.hero-card p,
+.insight-card p,
+.roadmap-item p {
+  color: inherit;
+  opacity: 0.76;
+}
+
+.eyebrow {
+  color: #cc6f47;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.assessment-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.assessment-button {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 1rem;
+  color: #eef8ed;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.2rem;
+  cursor: pointer;
+}
+
+.assessment-button.active {
+  color: #10201d;
+  background: #f4bb5c;
+  border-color: #f4bb5c;
+}
+
+.assessment-button span {
+  font-weight: 800;
+}
+
+.assessment-button small {
+  opacity: 0.72;
+}
+
+.disclaimer-card {
+  margin-top: auto;
+  padding: 1rem;
+  color: #10201d;
+  background: #e9f2bc;
+  border-radius: 1.2rem;
+}
+
+.disclaimer-card p {
+  margin-bottom: 0;
+}
+
+.content-panel {
+  display: grid;
+  gap: 1.2rem;
+  padding: 1.2rem;
+}
+
+.hero-card,
+.insight-card,
+.section-block {
+  border: 1px solid rgba(16, 32, 29, 0.12);
+  box-shadow: 0 24px 80px rgba(16, 32, 29, 0.08);
+}
+
+.hero-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: center;
+  min-height: 20rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  color: #10201d;
+  background: #fbf7ed;
+  border-radius: 2rem;
+}
+
+.hero-card h2 {
+  max-width: 56rem;
+  margin-top: 0.35rem;
+  font-size: clamp(3rem, 8vw, 7rem);
+}
+
+.hero-card p {
+  max-width: 44rem;
+  font-size: 1.08rem;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.hero-meta span,
+.pill,
+.section-title > span {
+  padding: 0.45rem 0.7rem;
+  color: #10201d;
+  background: #e1eadc;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.score-orb {
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  height: 11rem;
+  color: #fff6df;
+  background: conic-gradient(from 20deg, #cc6f47, #f4bb5c, #426e5f, #cc6f47);
+  border: 0.7rem solid #10201d;
+  border-radius: 50%;
+}
+
+.score-orb span {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.score-orb small {
+  margin-top: -2.4rem;
+  font-weight: 800;
+}
+
+.insight-grid,
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.split-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.insight-card,
+.section-block {
+  padding: 1.4rem;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(18px);
+}
+
+.card-heading,
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.dimension-grid,
+.candidate-list,
+.project-list,
+.integration-list,
+.interview-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dimension-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) 3rem;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.meter {
+  height: 0.6rem;
+  overflow: hidden;
+  background: rgba(16, 32, 29, 0.11);
+  border-radius: 999px;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #cc6f47, #f4bb5c, #426e5f);
+  border-radius: inherit;
+}
+
+.plain-list {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.plain-list li {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.plain-list span {
+  color: #53645f;
+}
+
+.roadmap-grid,
+.playbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.roadmap-column,
+.playbook-card {
+  padding: 1rem;
+  background: #fbf7ed;
+  border: 1px solid rgba(16, 32, 29, 0.1);
+  border-radius: 1.2rem;
+}
+
+.roadmap-column h4,
+.playbook-card h4 {
+  margin: 0 0 1rem;
+}
+
+.roadmap-item {
+  padding: 1rem 0;
+  border-top: 1px solid rgba(16, 32, 29, 0.1);
+}
+
+.roadmap-item small,
+.candidate-card span,
+.project-row span,
+.integration-row span,
+.interview-card span,
+.playbook-card span {
+  color: #66756f;
+}
+
+.candidate-card,
+.project-row,
+.integration-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem;
+  background: #fbf7ed;
+  border-radius: 1rem;
+}
+
+.candidate-card > div,
+.project-row > div,
+.integration-row > div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.candidate-metrics {
+  text-align: right;
+}
+
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.health-grid div {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.8rem;
+  background: #e1eadc;
+  border-radius: 0.9rem;
+}
+
+.health-grid strong {
+  font-size: 1.35rem;
+}
+
+.health-grid span {
+  color: #53645f;
+  font-size: 0.78rem;
+}
+
+.status {
+  align-self: flex-start;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.status.on-track,
+.status.synced {
+  color: #123c2d;
+  background: #b9e4c7;
+}
+
+.status.watch,
+.status.warning {
+  color: #613d08;
+  background: #f7d28a;
+}
+
+.status.blocked {
+  color: #681f1b;
+  background: #f1b4aa;
+}
+
+.interview-card {
+  margin: 0;
+  padding: 1rem;
+  background: #10201d;
+  color: #eef8ed;
+  border-radius: 1rem;
+}
+
+.interview-card blockquote {
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+}
+
+.interview-card figcaption {
+  font-weight: 800;
+}
+
+.playbook-card ol {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.1rem;
+}
+
+.playbook-card strong {
+  display: block;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(16, 32, 29, 0.1);
+}
+
+@media (max-width: 1080px) {
+  .workspace-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: relative;
+    height: auto;
+  }
+
+  .assessment-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .content-panel {
+    padding: 0.75rem;
+  }
+
+  .hero-card,
+  .insight-grid,
+  .split-grid,
+  .roadmap-grid,
+  .playbook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2 {
+    grid-column: auto;
+  }
+
+  .score-orb {
+    width: 8.5rem;
+    height: 8.5rem;
+  }
+
+  .dimension-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .sidebar {
+    padding: 1.25rem;
+  }
+
+  .assessment-list,
+  .health-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .candidate-card,
+  .project-row,
+  .integration-row,
+  .section-title,
+  .card-heading {
+    flex-direction: column;
+  }
+
+  .candidate-metrics {
+    text-align: left;
+  }
+}
